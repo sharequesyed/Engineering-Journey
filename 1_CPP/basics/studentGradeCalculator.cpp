@@ -1,84 +1,84 @@
+
 #include <iostream>
 #include <string>
 using namespace std;
 
-int main(){
+int main() {
     string name;
-    float osMarks, dsMarks, dmsMarks, dbmsMarks, oopsMarks;
-    float total, percentage;
-    float max = 0;
+
+    float osMarks, dsMarks, dmsMarks;
+    float dbmsMarks, oopsMarks;
 
     cout << "Enter your name: ";
     getline(cin, name);
-    
 
-    cout << "Enter your marks: ";
-    cin >> osMarks >> dsMarks >> dmsMarks >> dbmsMarks >> oopsMarks;
+    cout << "Enter marks in five subjects: ";
+    cin >> osMarks >> dsMarks >> dmsMarks
+        >> dbmsMarks >> oopsMarks;
 
-    if (osMarks>max){
-        max = osMarks;
-    }
-    
-    if (dsMarks>max){
-        max = dsMarks;
-    }
-    
-    if (dbmsMarks>max){
-        max = dbmsMarks;
-    }
-    
-    if (oopsMarks>max){
-        max = oopsMarks;
-    }
-    
-    if (dmsMarks>max){
-        max = dmsMarks;
+    // Validate marks
+    if (osMarks < 0 || osMarks > 100 ||
+        dsMarks < 0 || dsMarks > 100 ||
+        dmsMarks < 0 || dmsMarks > 100 ||
+        dbmsMarks < 0 || dbmsMarks > 100 ||
+        oopsMarks < 0 || oopsMarks > 100) {
+
+        cout << "Invalid marks entered!";
+        return 0;
     }
 
+    // Calculate total and percentage
+    float total = osMarks + dsMarks + dmsMarks
+                + dbmsMarks + oopsMarks;
 
-    cout << max;
+    float percentage = total / 5.0;
 
-    total = osMarks + dsMarks + dmsMarks + dbmsMarks + oopsMarks;
-    percentage = total / 5;
+    // Find maximum and minimum
+    float maxMarks = osMarks;
+    float minMarks = osMarks;
 
-     if (osMarks < 40){
-        cout << "FAIL";
+    if (dsMarks > maxMarks) maxMarks = dsMarks;
+    if (dmsMarks > maxMarks) maxMarks = dmsMarks;
+    if (dbmsMarks > maxMarks) maxMarks = dbmsMarks;
+    if (oopsMarks > maxMarks) maxMarks = oopsMarks;
+
+    if (dsMarks < minMarks) minMarks = dsMarks;
+    if (dmsMarks < minMarks) minMarks = dmsMarks;
+    if (dbmsMarks < minMarks) minMarks = dbmsMarks;
+    if (oopsMarks < minMarks) minMarks = oopsMarks;
+
+    // Check passing criteria
+    bool passed = osMarks >= 40 &&
+                  dsMarks >= 40 &&
+                  dmsMarks >= 40 &&
+                  dbmsMarks >= 40 &&
+                  oopsMarks >= 40;
+
+    cout << "\n----- STUDENT REPORT -----\n";
+    cout << "Name: " << name << endl;
+    cout << "Total: " << total << "/500" << endl;
+    cout << "Percentage: " << percentage << "%" << endl;
+    cout << "Highest Marks: " << maxMarks << endl;
+    cout << "Lowest Marks: " << minMarks << endl;
+
+    if (!passed) {
+        cout << "Result: FAIL" << endl;
+        cout << "Grade: F" << endl;
     }
-    if (dsMarks < 40){
-        cout << "FAIL";
-    }
-    if (dmsMarks < 40){
-        cout << "FAIL";
-    }
-    if (dbmsMarks < 40){
-        cout << "FAIL";
-    }
-    if (oopsMarks < 40){
-        cout << "FAIL";
+    else {
+        cout << "Result: PASS" << endl;
+
+        if (percentage >= 90)
+            cout << "Grade: A+" << endl;
+        else if (percentage >= 80)
+            cout << "Grade: A" << endl;
+        else if (percentage >= 70)
+            cout << "Grade: B" << endl;
+        else if (percentage >= 60)
+            cout << "Grade: C" << endl;
+        else
+            cout << "Grade: D" << endl;
     }
 
-    else{
-
-    if(90 < percentage < 100){
-        cout << "A+";
-    }
-    else if (80< percentage < 89){
-        cout << "A";
-    }
-    else if (70< percentage < 79){
-        cout << "B";
-    }
-    else if (60< percentage < 69){
-        cout << "C";
-    }
-    else if (40< percentage < 59){
-        cout << "D";
-    }
-    }
-    
-    
-   
-            
     return 0;
-    
 }
