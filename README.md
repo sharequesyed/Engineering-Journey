@@ -98,6 +98,28 @@ the largest and second-largest distinct values. - Example: for
 identifying the index of a target element. - Counted the number of
 comparisons required to find an element.
 
+## December 13, 2026 — Sorting Algorithms
+
+### Concepts and exercises
+- Introduction to sorting algorithms.
+- **Bubble Sort**
+  - Understood adjacent-element comparisons and swapping.
+
+- **Selection Sort**
+  - Studied selecting the minimum element from the unsorted portion and placing it in its correct position.
+
+### Practice programs
+1. **Bubble Sort** — code studied and dry-run practised.
+2. **Selection Sort** — code and sorting logic studied; continue independent implementation practice.
+
+## December 14, 2026 — Insertion Sort
+
+### Concepts and exercises
+- Studied **Insertion Sort** and how it builds a sorted portion of the array.
+
+### Practice program
+1. **Insertion Sort** — implementation attempted, errors reviewed, and corrected logic discussed.
+
 ## Current Progress
 
 -   C++ program structure, compilation, input/output, variables, and
@@ -111,7 +133,9 @@ comparisons required to find an element.
     increment, and pointer arithmetic.
 -   Introduction to dynamic arrays.
 -   Linear search and comparison counting.
+-   binary search
+-   sorting algortihms- bubble sort, selection sort, insertion sort
 
-------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------
 
-*Last updated: December 11, 2026*
+*Last updated: December 15, 2026*
