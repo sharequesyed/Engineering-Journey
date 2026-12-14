@@ -103,5 +103,8 @@ int main() {
         cout << arr[i] << " ";
     } */
 
+    //Merge sort
+    //divide and sort the divided blocks and then merge them after sorting
+
     return 0;
 }
